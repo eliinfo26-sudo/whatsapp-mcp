@@ -70,15 +70,26 @@ ssh root@91.99.12.34
 
 ✅ תופיע שורה שמסתיימת ב-`root@wa:~#`. מעכשיו כל פקודה רצה על השרת.
 
-**10.** הורד את הקוד:
+**10.** המאגר שלך פרטי, ולכן השרת צריך **מפתח קריאה** מ-GitHub. המפתח מאפשר רק לקרוא את הקוד, ורק מהמאגר הזה.
+
+1. בדפדפן היכנס ל-https://github.com/settings/personal-access-tokens/new (מחובר בתור `eliinfo26-sudo`).
+2. **Token name:** `wa-server`
+3. **Expiration:** בחר **No expiration**, או תאריך רחוק.
+4. **Repository access:** בחר **Only select repositories**, ובחר את `whatsapp-mcp`.
+5. **Permissions:** לחץ **Add permissions**, בחר **Contents** והשאר **Read-only**.
+6. למטה לחץ **Generate token**, ואז שוב **Generate token** לאישור.
+7. ✅ יופיע מפתח שמתחיל ב-`github_pat_`. **העתק אותו עכשיו.** GitHub לא יראה אותו שוב.
+
+**11.** הורד את הקוד לשרת. בפקודה, החלף את `המפתח` במפתח שהעתקת:
 
 ```bash
-git clone https://github.com/eliinfo26-sys/whatsapp-mcp.git /opt/wa
+git clone https://eliinfo26-sudo:המפתח@github.com/eliinfo26-sudo/whatsapp-mcp.git /opt/wa
 ```
 
 ✅ אמורה להופיע ההודעה `done.`
+אם מופיע `Authentication failed`, בדוק שהעתקת את כל המפתח ושבחרת את המאגר הנכון בצעד 10.
 
-**11.** הכן את השרת. זה לוקח כ-3–5 דקות:
+**12.** הכן את השרת. זה לוקח כ-3–5 דקות:
 
 ```bash
 bash /opt/wa/deploy/setup-server.sh
@@ -86,18 +97,18 @@ bash /opt/wa/deploy/setup-server.sh
 
 ✅ בסוף יופיע `✅ השרת מוכן`.
 
-**12.** קבע סיסמה וצור את ההגדרות:
+**13.** קבע סיסמה וצור את ההגדרות:
 
 ```bash
 bash /opt/wa/deploy/configure.sh
 ```
 
 - תתבקש לבחור **סיסמה של 12 תווים לפחות** ולהקליד אותה פעמיים. בזמן ההקלדה לא יופיעו תווים, וזה תקין.
-- **שמור את הסיסמה במקום בטוח.** תצטרך אותה בצעדים 14 ו-17.
+- **שמור את הסיסמה במקום בטוח.** תצטרך אותה בצעדים 15 ו-18.
 
 ✅ בסוף תופיע הכתובת שלך, למשל `https://wa-91-99-12-34.sslip.io`. **העתק אותה.**
 
-**13.** הפעל את המערכת:
+**14.** הפעל את המערכת:
 
 ```bash
 cd /opt/wa/deploy && docker compose up -d
@@ -109,14 +120,14 @@ cd /opt/wa/deploy && docker compose up -d
 
 ## חלק ד: חיבור הוואטסאפ
 
-**14.** פתח בדפדפן את הכתובת מצעד 12 והוסף לה `/admin` בסוף, למשל:
+**15.** פתח בדפדפן את הכתובת מצעד 13 והוסף לה `/admin` בסוף, למשל:
 `https://wa-91-99-12-34.sslip.io/admin`
 
 הזן את הסיסמה.
 
 ✅ יופיע ריבוע QR. אם כתוב "מתחבר…", חכה כמה שניות. הדף מתרענן לבד.
 
-**15.** בטלפון פתח את **WhatsApp Business** ← **הגדרות** ← **מכשירים מקושרים** ← **קישור מכשיר**, וסרוק את ה-QR שבמסך.
+**16.** בטלפון פתח את **WhatsApp Business** ← **הגדרות** ← **מכשירים מקושרים** ← **קישור מכשיר**, וסרוק את ה-QR שבמסך.
 
 ✅ בדף יופיע **"מחובר ✅"** והמספר שלך. בטלפון יופיע מכשיר מקושר חדש בשם Chrome (Ubuntu).
 
@@ -126,20 +137,20 @@ cd /opt/wa/deploy && docker compose up -d
 
 ## חלק ה: חיבור ל-Claude
 
-**16.** ב-claude.ai, או באפליקציה, היכנס ל-**Settings** ← **Connectors** ← **Add custom connector**.
+**17.** ב-claude.ai, או באפליקציה, היכנס ל-**Settings** ← **Connectors** ← **Add custom connector**.
 - **Name:** `WhatsApp`
-- **URL:** הכתובת מצעד 12 עם `/mcp` בסוף, למשל `https://wa-91-99-12-34.sslip.io/mcp`
+- **URL:** הכתובת מצעד 13 עם `/mcp` בסוף, למשל `https://wa-91-99-12-34.sslip.io/mcp`
 
 לחץ **Add**.
 
-**17.** לחץ **Connect**. ייפתח דף "חיבור Claude לוואטסאפ". הזן את הסיסמה ולחץ **אישור**.
+**18.** לחץ **Connect**. ייפתח דף "חיבור Claude לוואטסאפ". הזן את הסיסמה ולחץ **אישור**.
 
 ✅ המחבר יופיע כמחובר.
 
-**18.** בהגדרות המחבר, ליד הכלי `send_message`, בחר **"Ask before use / Needs approval"**.
+**19.** בהגדרות המחבר, ליד הכלי `send_message`, בחר **"Ask before use / Needs approval"**.
 ככה Claude תמיד יבקש ממך אישור לפני ששולח הודעה.
 
-**19.** בדיקה. פתח שיחה חדשה עם Claude ושאל:
+**20.** בדיקה. פתח שיחה חדשה עם Claude ושאל:
 - "מה מצב הוואטסאפ?"
 - "תראה לי את 5 השיחות האחרונות שלי"
 
@@ -163,7 +174,7 @@ cd /opt/wa/deploy && docker compose up -d
 cd /opt/wa && git pull && cd deploy && docker compose up -d --build
 ```
 
-**אם החיבור לוואטסאפ נפל:** Claude יגיד לך, או שתראה פס אדום ב-`/admin`. לחץ **"חבר מחדש (QR)"** וסרוק שוב כמו בצעד 15.
+**אם החיבור לוואטסאפ נפל:** Claude יגיד לך, או שתראה פס אדום ב-`/admin`. לחץ **"חבר מחדש (QR)"** וסרוק שוב כמו בצעד 16.
 
 **לראות מה קורה בשרת:**
 
