@@ -73,7 +73,7 @@ ssh root@91.99.12.34
 **10.** הורד את הקוד:
 
 ```bash
-git clone REPO_URL /opt/wa
+git clone https://github.com/eliinfo26-sys/whatsapp-mcp.git /opt/wa
 ```
 
 ✅ אמורה להופיע ההודעה `done.`
