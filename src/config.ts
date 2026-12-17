@@ -27,11 +27,11 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
 export function hashPassword(pw: string): string {
   const salt = randomBytes(16);
   const hash = scryptSync(pw, salt, 32);
-  return `scrypt$${salt.toString("hex")}$${hash.toString("hex")}`;
+  return `scrypt:${salt.toString("hex")}:${hash.toString("hex")}`;
 }
 
 export function verifyPassword(pw: string, stored: string): boolean {
-  const parts = stored.split("$");
+  const parts = stored.split(":");
   if (parts.length !== 3 || parts[0] !== "scrypt") return false;
   const expected = Buffer.from(parts[2], "hex");
   if (expected.length !== 32) return false;

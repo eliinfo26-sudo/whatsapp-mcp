@@ -24,7 +24,8 @@ describe("loadConfig", () => {
 describe("password hashing", () => {
   it("verifies the right password", () => {
     const h = hashPassword("סיסמה-טובה");
-    expect(h.startsWith("scrypt$")).toBe(true);
+    expect(h.startsWith("scrypt:")).toBe(true);
+    expect(h).not.toContain("$");
     expect(verifyPassword("סיסמה-טובה", h)).toBe(true);
   });
   it("rejects a wrong password", () => {
