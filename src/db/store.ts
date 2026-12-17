@@ -239,6 +239,18 @@ export class Store {
     this.db.prepare("UPDATE messages SET via_api = 1 WHERE id = ?").run(id);
   }
 
+  getText(id: string): string | null {
+    const r = this.db.prepare("SELECT text FROM messages WHERE id = ?").get(id) as { text: string | null } | undefined;
+    return r?.text ?? null;
+  }
+
+  getContactName(jid: string): string | null {
+    const r = this.db.prepare("SELECT name FROM contacts WHERE jid = ?").get(this.canonical(jid)) as
+      | { name: string | null }
+      | undefined;
+    return r?.name ?? null;
+  }
+
   countSentSince(ts: number): number {
     const r = this.db.prepare("SELECT COUNT(*) AS n FROM messages WHERE via_api = 1 AND ts >= ?").get(ts) as {
       n: number;

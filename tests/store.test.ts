@@ -152,3 +152,17 @@ describe("send accounting", () => {
     expect(s.lastSentAt()).toBe(200);
   });
 });
+
+describe("lookups for the connection", () => {
+  it("getText returns stored text or null", () => {
+    s.saveMessage(msg({ text: "טקסט" }));
+    expect(s.getText("m1")).toBe("טקסט");
+    expect(s.getText("missing")).toBeNull();
+  });
+  it("getContactName follows aliases", () => {
+    s.addAlias("9@lid", chat);
+    s.upsertContact(chat, "דנה");
+    expect(s.getContactName("9@lid")).toBe("דנה");
+    expect(s.getContactName("x@s.whatsapp.net")).toBeNull();
+  });
+});
