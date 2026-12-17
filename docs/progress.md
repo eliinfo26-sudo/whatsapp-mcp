@@ -8,7 +8,7 @@
 - חלק א במדריך (מפתח SSH במחשב Windows): הושלם. המפתח שמור ב-`C:\Users\eliin\.ssh\id_ed25519`.
   המפתח הציבורי, להדבקה ב-Hetzner:
   `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP1W/IVZhv+8BGej8a821qEkIUXpsSp7QGelRDL744kJ`
-- נפתח חשבון ב-Hetzner.
+- נפתח חשבון ב-Hetzner. הועלתה תעודה מזהה לאימות, וממתינים לאישור. אי אפשר ליצור פרויקט לפני האישור.
 
 ## הצעד הבא
 מדריך, חלק ב, צעדים 5–8:
