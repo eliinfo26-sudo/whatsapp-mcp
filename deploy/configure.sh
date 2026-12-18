@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-IP=$(hostname -I | awk '{print $1}')
+# הכתובת הציבורית הראשונה (מדלגים על כתובות פנימיות כמו 10.x)
+IP=$(hostname -I | tr ' ' '\n' | grep -Ev '^(10\.|127\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|$)' | grep -E '^[0-9.]+$' | head -1)
+[ -n "$IP" ] || { echo "❌ לא נמצאה כתובת IP ציבורית"; exit 1; }
 DOMAIN="wa-${IP//./-}.sslip.io"
 
 read -rsp "בחר סיסמה לכניסה (לפחות 12 תווים): " PW; echo
