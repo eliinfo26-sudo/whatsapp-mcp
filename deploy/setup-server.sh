@@ -12,6 +12,15 @@ if ! command -v docker >/dev/null; then
   curl -fsSL https://get.docker.com | sh
 fi
 
+# זיכרון swap של 2GB, כדי שהבנייה תעבור גם בשרת עם 1GB זיכרון
+if ! swapon --show | grep -q /swapfile; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 ufw allow 22/tcp
 ufw allow 80/tcp
 ufw allow 443/tcp
